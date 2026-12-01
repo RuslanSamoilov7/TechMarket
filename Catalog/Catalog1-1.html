@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смартфон Apple iPhone 17 Pro 256 ГБ синий</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #fafafa;
+            color: #2c3e50;
+        }
+        main {
+            flex: 1;
+        }
+
+        
+        header {
+            background-color: #f7cdcd;
+            padding: 20px;
+            border-bottom: 3px solid #d99c9c;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .header-logo img {
+            width: 140px;
+            height: 65px;
+            object-fit: contain;
+            display: block;
+        }
+        #search-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #search-input {
+            width: 280px;
+            padding: 11px 16px;
+            border: 2px solid #d99c9c;
+            border-radius: 25px;
+            outline: none;
+            font-size: 15px;
+            color: #333;
+            background-color: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        #search-input:focus {
+            border-color: #b06565;
+            box-shadow: 0 0 0 3px rgba(201, 123, 123, 0.2);
+        }
+        #search-input::placeholder {
+            color: #999;
+        }
+        #search-button {
+            padding: 11px 20px;
+            border: 2px solid #b06565;
+            border-radius: 25px;
+            background-color: #c97b7b;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        #search-button:hover {
+            background-color: #b06565;
+            box-shadow: 0 3px 8px rgba(176, 101, 101, 0.25);
+        }
+        #search-button:active {
+            transform: scale(0.96);
+        }
+        header nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        header nav a {
+            position: relative;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 30px;
+            transition: color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+        }
+        header nav a:hover {
+            color: #965050;
+            background-color: #fdf5f5;
+            transform: translateY(-1px);
+        }
+        #cart-count {
+            background-color: #c97b7b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+       
+        main.container {
+            width: 950px;
+            max-width: 100%;
+            margin: 25px auto;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .product-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .product-gallery {
+            flex: 1;
+            text-align: center;
+        }
+
+        .product-info {
+            flex: 1;
+            text-align: left;
+            padding-top: 10px;
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+        }
+
+        .product-info h1 {
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .product-info h2 {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f7cdcd;
+            padding-bottom: 5px;
+        }
+
+        .product-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+
+        .product-info ul li {
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .product-info ul li strong {
+            color: #000;
+            font-weight: 600;
+        }
+
+        .product-info p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+       
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .buy-btn {
+            background-color: #c97b7b;
+            color: white;
+            border: 2px solid #b06565;
+            padding: 18px 60px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #b06565;
+            border-color: #965050;
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(150, 80, 80, 0.3);
+        }
+
+        .main-image img {
+            width: 100%;
+            max-width: 300px;
+            max-height: 400px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .preview {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .preview li {
+            display: inline-block;
+            border: 2px solid transparent;
+            border-radius: 6px;
+        }
+
+        .preview img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;   
+            padding: 5px;        
+            background-color: #fff;
+            border-radius: 4px;
+        }
+
+        .preview li:hover {
+            border: 2px solid #c97b7b;
+        }
+
+      
+        .reviews-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #ececec;
+        }
+        .reviews-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        .reviews-summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            color: #6b7a8c;
+            font-size: 14.5px;
+        }
+        .reviews-stars {
+            color: #e0a84e;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .review-card {
+            background-color: #fff;
+            border: 1px solid #ececec;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .review-card:hover {
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            
+        }
+        .review-card__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .review-card__name {
+            font-weight: 700;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+        .review-card__stars {
+            color: #e0a84e;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .review-card__text {
+            font-size: 14px;
+            color: #6b7a8c;
+            line-height: 1.6;
+        }
+        .review-card__date {
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: #a0aab5;
+        }
+
+        footer {
+            border-top: 3px solid #d99c9c;
+            background-color: #f7cdcd;
+            padding: 20px;
+            text-align: center;
+        }
+        footer a {
+            padding: 6px 10px;
+            text-decoration: none;
+            color: #2d2d3a;
+            border-radius: 8px;
+            transition: color 0.25s ease, background-color 0.25s ease;
+        }
+        footer a:hover {
+            color: #965050;
+            background-color: #fdf5f5;
+        }
+
+       
+        @media screen and (max-width: 1024px) {
+            header nav { flex-wrap: wrap; }
+            .reviews-grid { grid-template-columns: 1fr; }
+        }
+        @media screen and (max-width: 768px) {
+            .product-container { flex-direction: column; gap: 25px; }
+            main.container { margin: 15px; padding: 20px; }
+            #search-form { width: 100%; }
+            #search-input { width: 100%; flex: 1; }
+            header nav { width: 100%; justify-content: center; }
+            .price-row { flex-direction: column; gap: 15px; }
+            .buy-btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="../index.html" class="header-logo">
+            <img src="../Logotip_TechMarket.png" alt="Логотип TechMarket">
+        </a>
+
+        <form id="search-form">
+            <input type="search" id="search-input" size="40" placeholder="Поиск...">
+            <button type="button" id="search-button">Поиск</button>
+        </form>
+
+        <nav>
+            <a href="../index.html">Главная</a>
+            <a href="../catalog-t.html">Каталог</a>
+            <a href="../infa.html">О нас</a>
+            <a href="../korz.html">Корзина<span id="cart-count">0</span></a>
+            <a href="../oplata.html">Способы оплаты</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="product-container">
+            
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="https://c.dns-shop.ru/thumb/st1/fit/0/0/52638c2ec9081602278dae9e3fe6844a/caef1b85893bb11bb88e2ebbce8d78897e4e4964ab484e4476e359d6e82c7097.jpg.webp" alt="iPhone 17 Pro">
+                </div>
+
+                <ul class="preview">
+                    <li>
+                        <a href="Catalog1-2.html">
+                            <img src="https://c.dns-shop.ru/thumb/st1/fit/0/0/71b331c6e5dc0bba7bb890b7e2e4a5b5/8ef193cfd7b2718b2b98a5160d5a3ceae38180d5459248f6157b1b1fd75a9db6.jpg.webp" alt="iPhone 17 Pro">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Catalog1-3.html">
+                            <img src="https://c.dns-shop.ru/thumb/st1/fit/0/0/cc9457cc7d5f7ceb658a807cbd7cc15e/ec3834a0258a04e88243dedee502b296ae915452216979220a3b331b33e1a7ff.jpg.webp" alt="iPhone 17 Pro">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Catalog1-4.html">
+                            <img src="https://c.dns-shop.ru/thumb/st1/fit/0/0/0f897103bb09ad2a65474ed76dba0796/82e8a2169df0679d1625498ff5b1360ce9a4e55a45cc0ea9c54ae3bb45b39828.jpg.webp" alt="iPhone 17 Pro">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="product-info">
+                <h1>Смартфон Apple iPhone 17 Pro 256 ГБ синий</h1>
+                
+                <h2>Характеристики:</h2>
+                <ul>
+                    <li><strong>Дисплей:</strong> 6.3", 2622x1206, Super Retina XDR, 120 Гц</li>
+                    <li><strong>Связь:</strong> 3G, 4G, 5G, eSIM, Nano-SIM</li>
+                    <li><strong>Процессор:</strong> Apple A19 Pro, 6</li>
+                    <li><strong>Память (ОЗУ/ПЗУ):</strong> 12 ГБ / 256 ГБ</li>
+                    <li><strong>Камера:</strong> 48+48+48 Мп</li>
+                    <li><strong>Питание:</strong> 3988 мА*ч (Li-Ion)</li>
+                </ul>
+
+                <h2>Описание:</h2>
+                <p>Флагманский смартфон Apple с чипом A19 Pro. Главная особенность — система из трех 48-МП камер Fusion, обеспечивающая 8-кратный оптический зум. Также получил инновационную 18-МП фронтальную камеру Center Stage, улучшенную систему охлаждения с испарительной камерой и защиту Ceramic Shield 2. Доступен в размерах 6.3 и 6.9 дюйма.</p>
+
+                <div class="price-row">
+                    <span class="price">115 000 ₽</span>
+                    <button class="buy-btn" id="add-to-cart-btn">Добавить в корзину</button>
+                </div>
+            </div>
+
+        </div>
+
+       
+        <section class="reviews-section">
+            <h2 class="reviews-title">Отзывы покупателей</h2>
+            <div class="reviews-summary">
+                <span class="reviews-stars">★★★★★</span>
+                <span>4.9 из 5 — на основе 128 отзывов</span>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-card__head">
+                        <span class="review-card__name">Алексей М.</span>
+                        <span class="review-card__stars">★★★★★</span>
+                    </div>
+                    <div class="review-card__text">Отличный телефон. Камера реально шаг вперёд — снимки в темноте получаются детализированными. Экран яркий, корпус приятный в руке.</div>
+                    <div class="review-card__date">12 марта 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card__head">
+                        <span class="review-card__name">Марина К.</span>
+                        <span class="review-card__stars">★★★★★</span>
+                    </div>
+                    <div class="review-card__text">Перешла с прошлого поколения — разница ощущается. Быстрый, не греется в играх, батарея держит целый день при активном использовании.</div>
+                    <div class="review-card__date">5 марта 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card__head">
+                        <span class="review-card__name">Дмитрий С.</span>
+                        <span class="review-card__stars">★★★★☆</span>
+                    </div>
+                    <div class="review-card__text">В целом доволен, но цена кусается. Если не гнаться за новинками — можно найти альтернативы. Камера и экран — на высоте.</div>
+                    <div class="review-card__date">27 февраля 2026</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <p id="info">Контакты: <a href="mailto:TechMarket@gmail.com">TechMarket@gmail.com</a>  <a href="tel:+89999999999"> 8 999 999 99 99</a> <a href="../form.html">Обратная связь </a></p>
+    <p>&copy; 2026 TechMarket. Все права защищены.</p>
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            function updateCartCount() {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const countElement = document.getElementById('cart-count');
+                if (countElement) {
+                    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                    countElement.innerText = totalItems;
+                }
+            }
+
+            updateCartCount();
+
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', () => {
+                    const title = document.querySelector('.product-info h1').innerText;
+                    const priceText = document.querySelector('.price').innerText;
+                    const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+                    const image = document.querySelector('.main-image img').src;
+
+                   
+                    const url = 'Catalog/Catalog1-1.html';
+
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const existingItem = cart.find(item => item.title === title);
+
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                        if (!existingItem.url && url) existingItem.url = url;
+                    } else {
+                        cart.push({ title, price, image, url, quantity: 1 });
+                    }
+
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+
+                    const originalText = addToCartBtn.innerText;
+                    addToCartBtn.innerText = "Добавлено!";
+                    addToCartBtn.style.backgroundColor = "#4CAF50";
+                    addToCartBtn.style.borderColor = "#388E3C";
+                    setTimeout(() => {
+                        addToCartBtn.innerText = originalText;
+                        addToCartBtn.style.backgroundColor = "";
+                        addToCartBtn.style.borderColor = "";
+                    }, 1000);
+                });
+            }
+
+            
+        });
+    </script>
+    <script src="../products.js"></script>
+</body>
+</html>
