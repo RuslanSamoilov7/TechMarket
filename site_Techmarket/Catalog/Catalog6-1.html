@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портативная колонка JBL Charge 6, черный</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #fafafa;
+            color: #2c3e50;
+        }
+        main {
+            flex: 1;
+        }
+        header {
+            background-color: #f7cdcd;
+            padding: 20px;
+            border-bottom: 3px solid #d99c9c;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .header-logo img {
+            width: 140px;
+            height: 65px;
+            object-fit: contain;
+            display: block;
+        }
+        #search-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #search-input {
+            width: 280px;
+            padding: 11px 16px;
+            border: 2px solid #d99c9c;
+            border-radius: 25px;
+            outline: none;
+            font-size: 15px;
+            color: #333;
+            background-color: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        #search-input:focus {
+            border-color: #b06565;
+            box-shadow: 0 0 0 3px rgba(201, 123, 123, 0.2);
+        }
+        #search-input::placeholder {
+            color: #999;
+        }
+        #search-button {
+            padding: 11px 20px;
+            border: 2px solid #b06565;
+            border-radius: 25px;
+            background-color: #c97b7b;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        #search-button:hover {
+            background-color: #b06565;
+            box-shadow: 0 3px 8px rgba(176, 101, 101, 0.25);
+        }
+        #search-button:active {
+            transform: scale(0.96);
+        }
+        header nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        header nav a {
+            position: relative;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 30px;
+            transition: color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+        }
+        header nav a:hover {
+            color: #965050;
+            background-color: #fdf5f5;
+            transform: translateY(-1px);
+        }
+        #cart-count {
+            background-color: #c97b7b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+        main.container {
+            width: 950px;
+            max-width: 100%;
+            margin: 25px auto;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        .product-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .product-gallery {
+            flex: 1;
+            text-align: center;
+        }
+        .product-info {
+            flex: 1;
+            text-align: left;
+            padding-top: 10px;
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+        }
+        .product-info h1 {
+            font-size: 32px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        .product-info h2 {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f7cdcd;
+            padding-bottom: 5px;
+        }
+        .product-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+        .product-info ul li {
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+        .product-info ul li strong {
+            color: #000;
+            font-weight: 600;
+        }
+        .product-info p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .buy-btn {
+            background-color: #c97b7b;
+            color: white;
+            border: 2px solid #b06565;
+            padding: 18px 60px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+        }
+        .buy-btn:hover {
+            background-color: #b06565;
+            border-color: #965050;
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(150, 80, 80, 0.3);
+        }
+        .main-image img {
+            width: 100%;
+            max-width: 300px;
+            max-height: 400px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        .preview {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .preview li {
+            display: inline-block;
+            border: 2px solid transparent;
+            border-radius: 6px;
+        }
+        .preview img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            padding: 5px;
+            background-color: #fff;
+            border-radius: 4px;
+        }
+        .preview li:hover {
+            border: 2px solid #c97b7b;
+        }
+        .reviews-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #ececec;
+        }
+        .reviews-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        .reviews-summary {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            color: #6b7a8c;
+            font-size: 14.5px;
+        }
+        .reviews-stars {
+            color: #e0a84e;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .review-card {
+            background-color: #fff;
+            border: 1px solid #ececec;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .review-card:hover {
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+            
+        }
+        .review-card__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .review-card__name {
+            font-weight: 700;
+            font-size: 15px;
+            color: #2c3e50;
+        }
+        .review-card__stars {
+            color: #e0a84e;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .review-card__text {
+            font-size: 14px;
+            color: #6b7a8c;
+            line-height: 1.6;
+        }
+        .review-card__date {
+            margin-top: 12px;
+            font-size: 12.5px;
+            color: #a0aab5;
+        }
+        footer {
+            border-top: 3px solid #d99c9c;
+            background-color: #f7cdcd;
+            padding: 20px;
+            text-align: center;
+        }
+        footer a {
+            padding: 6px 10px;
+            text-decoration: none;
+            color: #2d2d3a;
+            border-radius: 8px;
+            transition: color 0.25s ease, background-color 0.25s ease;
+        }
+        footer a:hover {
+            color: #965050;
+            background-color: #fdf5f5;
+        }
+        @media screen and (max-width: 1024px) {
+            header nav { flex-wrap: wrap; }
+            .reviews-grid { grid-template-columns: 1fr; }
+        }
+        @media screen and (max-width: 768px) {
+            .product-container { flex-direction: column; gap: 25px; }
+            main.container { margin: 15px; padding: 20px; }
+            #search-form { width: 100%; }
+            #search-input { width: 100%; flex: 1; }
+            header nav { width: 100%; justify-content: center; }
+            .price-row { flex-direction: column; gap: 15px; }
+            .buy-btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="../index.html" class="header-logo">
+            <img src="../Logotip_TechMarket.png" alt="Логотип TechMarket">
+        </a>
+
+        <form id="search-form">
+            <input type="search" id="search-input" size="40" placeholder="Поиск...">
+            <button type="button" id="search-button">Поиск</button>
+        </form>
+
+        <nav>
+            <a href="../index.html">Главная</a>
+            <a href="../catalog-t.html">Каталог</a>
+            <a href="../infa.html">О нас</a>
+            <a href="../korz.html">Корзина<span id="cart-count">0</span></a>
+            <a href="../oplata.html">Способы оплаты</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="product-container">
+
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="https://c.dns-shop.ru/thumb/st1/fit/500/500/3ba68d37fb39ad421183aa5572d4e030/c946cb7e21d8903de8e100ec2d58ed2a03440ac64dfe009e4694506711371b1e.jpg.webp" alt="Портативная колонка JBL Charge 6, черный">
+                </div>
+
+                <ul class="preview">
+                    <li>
+                        <a href="Catalog6-2.html">
+                            <img src="https://c.dns-shop.ru/thumb/st1/fit/wm/0/0/315b46fbee1da8dda53b728e897269c7/ee0d8f617fa80c9000b916e464f6f5c2496d2e15cea1e89965665c5fa6955441.jpg.webp" alt="Портативная колонка JBL Charge 6, черный">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Catalog6-3.html">
+                            <img src="https://c.dns-shop.ru/thumb/st1/fit/wm/0/0/301dc7b897124f472cf7fcf92950736e/966f5f283bed1400a0923af9ae069164d176329233fa2a2c649108dbbcd6aa76.jpg.webp" alt="Портативная колонка JBL Charge 6, черный">
+                        </a>
+                    </li>
+                    <li>
+                        <a href="Catalog6-4.html">
+                            <img src="https://c.dns-shop.ru/thumb/st1/fit/wm/0/0/b93e202649201962e73ac338033b30f0/cda844ecf61c7fd00ea366a05532b0dbfa03e77d5eb049fd73fe193ccdcfed9f.jpg.webp" alt="Портативная колонка JBL Charge 6, черный">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="product-info">
+                <h1>Портативная колонка JBL Charge 6, черный</h1>
+
+                <h2>Характеристики:</h2>
+                <ul>
+                    <li><strong>Время работы:</strong> до 28 ч</li>
+                    <li><strong>Интерфейсы воспроизведения:</strong> Bluetooth</li>
+                    <li><strong>Диапазон частот:</strong> 56 Гц - 20000 Гц</li>
+                </ul>
+
+                <h2>Описание:</h2>
+                <p>Портативная водонепроницаемая колонка с мощным звуком JBL Pro Sound и технологией AI Sound Boost. Время работы — до 28 часов, есть функция Playtime Boost. Защита по стандарту IP68 (пыле- и водонепроницаемость), а также устойчивость к падениям с высоты 1 метра. Поддерживает подключение нескольких колонок через Auracast™ и может использоваться как пауэрбанк для зарядки других устройств.</p>
+
+                <div class="price-row">
+                    <span class="price">12 990 ₽</span>
+                    <button class="buy-btn" id="add-to-cart-btn">Добавить в корзину</button>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="reviews-section">
+            <h2 class="reviews-title">Отзывы покупателей</h2>
+            <div class="reviews-summary">
+                <span class="reviews-stars">★★★★★</span>
+                <span>4.8 из 5 — на основе 73 отзывов</span>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-card__head">
+                        <span class="review-card__name">Андрей Ф.</span>
+                        <span class="review-card__stars">★★★★★</span>
+                    </div>
+                    <div class="review-card__text">Звук мощный, бас отличный. 28 часов работы — не маркетинг, реально держит долго. IP68 не боюсь брать на пляж. Очень доволен.</div>
+                    <div class="review-card__date">7 марта 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card__head">
+                        <span class="review-card__name">Светлана В.</span>
+                        <span class="review-card__stars">★★★★★</span>
+                    </div>
+                    <div class="review-card__text">Колонка супер. Подключаю к ней телефон, работает и как пауэрбанк — удобно в поездках. Auracast пробовала с двумя колонками — эффект стерео потрясающий.</div>
+                    <div class="review-card__date">28 февраля 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-card__head">
+                        <span class="review-card__name">Роман Г.</span>
+                        <span class="review-card__stars">★★★★☆</span>
+                    </div>
+                    <div class="review-card__text">Звук отличный, но весит прилично — 1.37 кг не для пеших походов. Для дачи и поездок на машине — идеальный вариант.</div>
+                    <div class="review-card__date">15 февраля 2026</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+    <p id="info">Контакты: <a href="mailto:TechMarket@gmail.com">TechMarket@gmail.com</a>  <a href="tel:+89999999999"> 8 999 999 99 99</a> <a href="../form.html">Обратная связь </a></p>
+    <p>&copy; 2026 TechMarket. Все права защищены.</p>
+</footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            function updateCartCount() {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const countElement = document.getElementById('cart-count');
+                if (countElement) {
+                    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                    countElement.innerText = totalItems;
+                }
+            }
+
+            updateCartCount();
+
+            const addToCartBtn = document.getElementById('add-to-cart-btn');
+            if (addToCartBtn) {
+                addToCartBtn.addEventListener('click', () => {
+                    const title = document.querySelector('.product-info h1').innerText;
+                    const priceText = document.querySelector('.price').innerText;
+                    const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+                    const image = document.querySelector('.preview li:first-child img').src;
+                    const url = 'Catalog/Catalog6-1.html';
+
+                    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    const existingItem = cart.find(item => item.title === title);
+
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                        if (!existingItem.url && url) existingItem.url = url;
+                    } else {
+                        cart.push({ title, price, image, url, quantity: 1 });
+                    }
+
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+
+                    const originalText = addToCartBtn.innerText;
+                    addToCartBtn.innerText = "Добавлено!";
+                    addToCartBtn.style.backgroundColor = "#4CAF50";
+                    addToCartBtn.style.borderColor = "#388E3C";
+                    setTimeout(() => {
+                        addToCartBtn.innerText = originalText;
+                        addToCartBtn.style.backgroundColor = "";
+                        addToCartBtn.style.borderColor = "";
+                    }, 1000);
+                });
+            }
+
+           
+        });
+    </script>
+    <script src="../products.js"></script>
+</body>
+</html>
